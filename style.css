@@ -1,0 +1,69 @@
+:root{
+  --bg:#f4f4f6;
+  --card:#fff;
+  --text:#222;
+  --accent:#ff6600;
+}
+
+body{
+  margin:0;
+  font-family:Inter, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.site-header{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  background:var(--card);
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{ font-weight:700; font-size:20px; }
+.search-wrap{ flex:1; display:flex; gap:8px; margin:0 12px; align-items:center; }
+.search-wrap input{ flex:1; padding:8px 10px; border-radius:6px; border:1px solid #ddd;}
+.search-wrap select{ padding:8px 10px; border-radius:6px; border:1px solid #ddd; }
+
+.header-actions{ display:flex; gap:12px; align-items:center; }
+.header-actions a{ text-decoration:none; color:inherit; }
+
+.hero{ padding:40px 16px; text-align:center; background:linear-gradient(90deg,#fff 0%, #fff0 100%); }
+.products{ padding:20px; }
+.product-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+
+.product{ background:var(--card); padding:12px; border-radius:10px; box-shadow:0 6px 14px rgba(0,0,0,0.06); text-align:center; }
+.product img{ width:100%; height:160px; object-fit:cover; border-radius:6px; }
+.product h3{ margin:10px 0 6px; font-size:16px; }
+.product p{ margin:0 0 10px; color:#444; }
+.btn{ display:inline-block; background:var(--accent); color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; text-decoration:none; }
+
+.container{ padding:20px; max-width:1000px; margin:0 auto; }
+
+.cart-item{ display:flex; gap:12px; margin:12px 0; background:var(--card); padding:10px; border-radius:8px; align-items:center; }
+.cart-item img{ width:90px; height:90px; object-fit:cover; border-radius:6px; }
+
+.admin-panel input, .admin-panel textarea { display:block; width:100%; max-width:520px; padding:10px; margin-bottom:8px; border-radius:6px; border:1px solid #ddd; }
+.admin-panel label{ display:block; margin-bottom:6px; }
+.manage-products .product-row{ display:flex; gap:12px; align-items:center; background:var(--card); padding:10px; border-radius:8px; margin-bottom:8px; }
+.manage-products img{ width:80px; height:60px; object-fit:cover; border-radius:6px; }
+
+.menu-btn{ display:none; }
+
+.dark {
+  --bg:#0b0d10;
+  --card:#0f1316;
+  --text:#e6eef6;
+  --accent:#ff8a34;
+}
+
+/* responsive */
+@media (max-width:800px){
+  .search-wrap{ display:none; }
+  .menu-btn{ display:inline-block; }
+}

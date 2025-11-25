@@ -1,0 +1,26 @@
+[
+  {
+    "id": "p1-sample",
+    "name": "Stainless Cooking Pot",
+    "price": 12000,
+    "category": "Cookware",
+    "description": "Durable stainless steel cooking pot, 5L.",
+    "image": "/images/sample-pot.jpg"
+  },
+  {
+    "id": "p2-sample",
+    "name": "Non-stick Frying Pan",
+    "price": 8500,
+    "category": "Cookware",
+    "description": "28cm non-stick frying pan.",
+    "image": "/images/sample-pan.jpg"
+  },
+  {
+    "id": "p3-sample",
+    "name": "Stainless Spoon Set",
+    "price": 3000,
+    "category": "Utensils",
+    "description": "Set of 12 spoons.",
+    "image": "/images/sample-spoon.jpg"
+  }
+]

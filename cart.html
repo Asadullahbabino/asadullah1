@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart - Kitchen Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">KitchenStore</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <div class="header-actions">
+      <a href="index.html">Continue shopping</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Your Cart</h1>
+    <div id="cart-list"></div>
+    <div id="cart-summary"></div>
+    <div class="cart-actions">
+      <a id="checkout-btn" href="checkout.html" class="btn">Proceed to Checkout</a>
+    </div>
+  </main>
+
+  <script>
+    // simple client to fetch and manipulate session-based cart via API
+    async function fetchCart() {
+      const res = await fetch("/api/cart");
+      return res.json();
+    }
+
+    function renderCart(cart) {
+      const list = document.getElementById("cart-list");
+      const summary = document.getElementById("cart-summary");
+      list.innerHTML = "";
+      if (!cart.length) {
+        list.innerHTML = "<p>Your cart is empty.</p>";
+        summary.innerHTML = "";
+        document.getElementById("checkout-btn").style.display = "none";
+        return;
+      }
+      document.getElementById("checkout-btn").style.display = "inline-block";
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.product.price * item.qty;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <img src="${item.product.image}" alt="" />
+          <div>
+            <h3>${item.product.name}</h3>
+            <p>₦${item.product.price} × <input class="qty" data-id="${item.product.id}" value="${item.qty}" type="number" min="1" /></p>
+            <p><button class="remove-btn" data-id="${item.product.id}">Remove</button></p>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+      summary.innerHTML = <h3>Total: ₦${total.toFixed(0)}</h3>;
+    }
+
+    async function load() {
+      const cart = await fetchCart();
+      renderCart(cart);
+      // wire up handlers
+      document.querySelectorAll(".remove-btn").forEach(btn => {
+        btn.onclick = async e => {
+          const id = btn.dataset.id;
+          await fetch("/api/cart/" + id, { method: "DELETE" });
+          load();
+        };
+      });
+      document.querySelectorAll(".qty").forEach(input => {
+        input.onchange = async () => {
+          const id = input.dataset.id;
+          const qty = Number(input.value);
+          await fetch("/api/cart", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ productId: id, qty })
+          });
+          load();
+        };
+      });
+    }
+
+    load();
+  </script>
+</body>
+</html>

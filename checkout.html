@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout - Kitchen Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">KitchenStore</div>
+    <nav><a href="index.html">Home</a></nav>
+  </header>
+
+  <main class="container">
+    <h1>Checkout</h1>
+    <div id="cart-summary"></div>
+
+    <form id="checkout-form">
+      <input name="name" placeholder="Full name" required />
+      <input name="phone" placeholder="Phone (optional)" />
+      <textarea name="address" placeholder="Delivery address" required></textarea>
+      <button type="submit" class="btn">Place Order</button>
+    </form>
+
+    <div id="order-result"></div>
+  </main>
+
+  <script>
+    async function loadCartSummary() {
+      const res = await fetch("/api/cart");
+      const cart = await res.json();
+      let total = cart.reduce((s, it) => s + it.product.price * it.qty, 0);
+      document.getElementById("cart-summary").innerHTML = <p>Items: ${cart.length}, Total: ₦${total.toFixed(0)}</p>;
+    }
+
+    document.getElementById("checkout-form").onsubmit = async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = {
+        name: fd.get("name"),
+        phone: fd.get("phone"),
+        address: fd.get("address")
+      };
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (json.success) {
+        document.getElementById("order-result").innerHTML = <h3>Order placed! Order ID: ${json.order.id}</h3><p>Total: ₦${json.order.total.toFixed(0)}</p>;
+      } else {
+        document.getElementById("order-result").innerText = json.error || "Checkout failed";
+      }
+    };
+
+    loadCartSummary();
+  </script>
+</body>
+</html>
